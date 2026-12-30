@@ -112,7 +112,7 @@
             "product_list_limit": 4,
             "products_per_page": 1,
             "image_ratio": "adapt",
-            "enable_quick_add": true
+            "enable_quick_add": false
           }
         },
         "collapsible-row-1": {

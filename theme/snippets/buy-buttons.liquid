@@ -9,7 +9,19 @@
   Usage:
   {% render 'buy-buttons', block: block, product: product, product_form_id: product_form_id, section_id: section.id %}
 {% endcomment %}
-{%- if product != blank -%}
+{%- capture _rueiv_trade_flag -%}{% render 'rueiv-trade-eligibility' %}{%- endcapture -%}
+{%- assign _rueiv_trade_flag = _rueiv_trade_flag | strip -%}
+{%- if _rueiv_trade_flag != 'true' -%}
+  <div class="product-form product-form--trade-gate grid gap-3" data-trade-gate="true">
+    <p class="text-sm text-subtext">
+      Trade pricing and ordering are available to approved trade accounts.
+    </p>
+    <div class="flex flex-wrap gap-3">
+      <a href="{{ routes.account_login_url }}" class="btn btn--primary">Trade Login</a>
+      <a href="/pages/contact" class="btn btn--secondary">Request Trade Account</a>
+    </div>
+  </div>
+{%- elsif product != blank -%}
   {%- liquid
     assign gift_card_recipient_feature_active = false
     if block.settings.show_gift_card_recipient and product.gift_card?

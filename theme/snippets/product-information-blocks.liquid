@@ -161,6 +161,13 @@
             {{ block.settings.custom_liquid }}
           </div>
         {%- when 'collapsible_tab' -%}
+          {%- capture _tab_body -%}
+            {{ block.settings.content }}
+            {{ block.settings.custom_liquid }}
+            {{ block.settings.page.content }}
+          {%- endcapture -%}
+          {%- assign _tab_body = _tab_body | strip -%}
+          {%- if _tab_body != blank -%}
           <div
             class="product__block product__block--{{ block.type }}"
             {{ block.shopify_attributes }}
@@ -186,12 +193,11 @@
                 {%- render 'icon-plus-toggle' -%}
               </summary>
               <div class="accordion-details__content rte">
-                {{ block.settings.content }}
-                {{ block.settings.custom_liquid }}
-                {{ block.settings.page.content }}
+                {{ _tab_body }}
               </div>
             </details>
           </div>
+          {%- endif -%}
         {%- when 'specs_table' -%}
           {%- capture _specs_html -%}
             {%- render 'specs-table', product: product, namespace: 'specs', heading: block.settings.heading -%}

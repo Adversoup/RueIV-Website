@@ -12,6 +12,20 @@
   <script src="{{ 'gift-wrapping.js' | asset_url }}" defer="defer"></script>
 {%- endif -%}
 
+{%- capture _rueiv_cart_trade -%}{% render 'rueiv-trade-eligibility' %}{%- endcapture -%}
+{%- assign _rueiv_cart_trade = _rueiv_cart_trade | strip -%}
+{%- if _rueiv_cart_trade != 'true' -%}
+<div class="cart section--padding">
+  <div class="page-width text-center grid gap-6" data-trade-gate="true">
+    <h1 class="cart__title hd2">Trade Account Required</h1>
+    <p class="text-lg text-subtext">Trade pricing and ordering are available exclusively to approved trade accounts.</p>
+    <div class="flex flex-wrap justify-center gap-4">
+      <a href="{{ routes.account_login_url }}" class="btn btn--primary">Trade Login</a>
+      <a href="/pages/contact" class="btn btn--secondary">Request Trade Account</a>
+    </div>
+  </div>
+</div>
+{%- else -%}
 <div class="cart section--padding{% if cart == empty %} is-empty{% endif %}">
   <div class="page-width">
     <div class="cart__header text-center">
@@ -962,6 +976,7 @@
     {%- endif -%}
   </div>
 </div>
+{%- endif -%}
 
 {% schema %}
 {
