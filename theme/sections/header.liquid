@@ -337,6 +337,9 @@
           </span>
         </a>
       {%- endif -%}
+      {%- capture _rueiv_header_trade -%}{% render 'rueiv-trade-eligibility' %}{%- endcapture -%}
+      {%- assign _rueiv_header_trade = _rueiv_header_trade | strip -%}
+      {%- if _rueiv_header_trade == 'true' -%}
       <a
         href="{{ routes.cart_url }}"
         class="cart-drawer-button flex items-center justify-center relative"
@@ -358,6 +361,7 @@
           {%- endif -%}
         </cart-count>
       </a>
+      {%- endif -%}
       {%- if menu_mobile != blank -%}
         <button
           class="menu-drawer-button btn btn--inherit flex items-center justify-center lg:hidden{% if logo_mobile_position == 'center' %} hidden{% endif %}"

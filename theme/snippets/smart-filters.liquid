@@ -183,7 +183,7 @@
     <div class="facets-smart__header">
       {%- render 'icon-filters' -%}
       <span class="facets-smart__title">{{ 'products.facets.filter_button' | t | default: 'Filter' }}</span>
-      <span class="facets-smart__count">
+      <span id="SmartFiltersProductCount" class="facets-smart__count">
         {%- liquid
           if results.results_count
             echo results.results_count | append: ' Results'

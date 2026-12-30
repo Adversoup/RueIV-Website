@@ -300,10 +300,14 @@ class FacetForm extends HTMLFormElement {
   renderFilters(responseText, event) {
     const parsedHTML = new DOMParser().parseFromString(responseText, 'text/html');
     const facetElements = parsedHTML.querySelectorAll(
-      '#FacetFiltersContainer [data-filter], #MobileFacetFiltersContainer [data-filter]'
+      '#FacetFiltersContainer [data-filter], #MobileFacetFiltersContainer [data-filter], .facets-smart [data-filter]'
     );
 
+    const isRemoveEvent = Boolean(
+      event && event.target && (event.target.closest('facet-remove') || event.target.closest('[is="facet-remove"]'))
+    );
     const matchesIndex = (element) => {
+      if (isRemoveEvent) return false;
       const jsFilter = event ? event.target.closest('[data-filter]') : undefined;
       return jsFilter ? element.dataset.index === jsFilter.dataset.index : false;
     };
@@ -341,11 +345,14 @@ class FacetForm extends HTMLFormElement {
   }
 
   renderProductCount(responseText) {
-    const id = 'ProductCount';
-    if (document.getElementById(id) === null) return;
     const parsedHTML = new DOMParser().parseFromString(responseText, 'text/html');
-
-    document.getElementById(id).innerHTML = parsedHTML.getElementById(id) && parsedHTML.getElementById(id).innerHTML;
+    ['ProductCount', 'SmartFiltersProductCount'].forEach((id) => {
+      const target = document.getElementById(id);
+      const source = parsedHTML.getElementById(id);
+      if (target !== null && source !== null) {
+        target.innerHTML = source.innerHTML;
+      }
+    });
   }
 
   renderSortBy(responseText) {

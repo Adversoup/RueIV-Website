@@ -1,4 +1,6 @@
-{%- if section.settings.visibility != 'hide' -%}
+{%- capture _rueiv_trade_flag -%}{% render 'rueiv-trade-eligibility' %}{%- endcapture -%}
+{%- assign _rueiv_trade_flag = _rueiv_trade_flag | strip -%}
+{%- if section.settings.visibility != 'hide' and _rueiv_trade_flag == 'true' -%}
   <link rel="stylesheet" href="{{ 'section-sticky-atc-bar.css' | asset_url }}">
   <script src="{{ 'sticky-atc-bar.js' | asset_url }}" defer="defer"></script>
   {%- liquid

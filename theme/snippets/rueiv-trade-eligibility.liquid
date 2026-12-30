@@ -1,0 +1,34 @@
+{%- comment -%}
+  snippets/rueiv-trade-eligibility.liquid
+  ───────────────────────────────────────
+  Fail-closed Rue IV approved trade customer eligibility check.
+  Never assumes every logged-in customer is an approved trade customer,
+  and never invents or broadens unapproved customer tag permissions.
+
+  Outputs "true" ONLY when:
+  - Liquid `customer` is authenticated, AND
+  - `customer.b2b?` is true, OR
+  - `settings.trade_approved_customer_tag` is explicitly configured by the
+    store owner AND `customer.tags` contains that exact tag (case-insensitive).
+
+  When `settings.trade_approved_customer_tag` is blank, non-B2B logged-in
+  customers fail closed (treated as unapproved until the exact store tag is
+  confirmed and configured).
+{%- endcomment -%}
+{%- liquid
+  assign _eligible = false
+  if customer
+    if customer.b2b?
+      assign _eligible = true
+    elsif settings.trade_approved_customer_tag != blank
+      assign _required_tag = settings.trade_approved_customer_tag | downcase | strip
+      for _tag in customer.tags
+        assign _norm = _tag | downcase | strip
+        if _norm == _required_tag
+          assign _eligible = true
+          break
+        endif
+      endfor
+    endif
+  endif
+-%}{%- if _eligible -%}true{%- else -%}false{%- endif -%}

@@ -29,10 +29,15 @@
   assign rueiv_show_price = false
   assign rueiv_price_hidden = true
 
+  capture _rueiv_trade_flag
+    render 'rueiv-trade-eligibility'
+  endcapture
+  assign _rueiv_trade_flag = _rueiv_trade_flag | strip
+
   if _price == blank or _price == 0
     assign rueiv_show_price = false
     assign rueiv_price_hidden = true
-  elsif customer
+  elsif _rueiv_trade_flag == 'true'
     assign rueiv_show_price = true
     assign rueiv_price_hidden = false
   endif
